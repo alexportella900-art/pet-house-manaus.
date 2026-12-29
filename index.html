@@ -3,124 +3,246 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pet House Manaus</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fffaf5;color:#263238}
-header{background:linear-gradient(120deg,#ff8b35,#ffbf50,#55c6a5);padding:28px 18px;text-align:center;color:white}
-header h1{font-size:30px;margin:5px}
-header p{margin:8px 0}
-.logo{font-size:43px}
-nav{display:flex;gap:9px;overflow-x:auto;padding:15px;background:white;position:sticky;top:0;z-index:5}
-nav button{border:0;border-radius:22px;padding:11px 17px;background:#fff0df;color:#75451f;font-weight:bold;white-space:nowrap}
+body{margin:0;font-family:Arial;background:#fffaf4;color:#333}
+header{background:linear-gradient(120deg,#ff8739,#ffc34e,#55c6a5);color:white;text-align:center;padding:28px 15px}
+header h1{margin:8px 0;font-size:28px}
+header p{margin:5px}
+nav{display:flex;overflow:auto;gap:8px;padding:12px;background:white;position:sticky;top:0;z-index:2}
+button{border:0;border-radius:10px;padding:12px;background:#ff8b3d;color:white;font-weight:bold;cursor:pointer}
+nav button{background:#fff0df;color:#75451f;white-space:nowrap}
 nav button.active{background:#ff8739;color:white}
-main{padding:18px;max-width:1100px;margin:auto}
-.banner{background:#e5f7ed;border-radius:18px;padding:23px;margin:12px 0 25px}
-.banner h2{color:#167b59;margin-top:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
-.card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 3px 13px #00000012}
-.photos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
-.photos img{width:100%;height:175px;object-fit:cover;flex-shrink:0;scroll-snap-align:start}
-.no-photo{height:175px;display:grid;place-items:center;background:#fff0df;font-size:65px;width:100%}
-.info{padding:13px}
-.info h3{margin:4px 0 8px;font-size:17px}
-.price{font-size:20px;color:#16845c;font-weight:bold;margin:10px 0}
-.buy{display:block;text-align:center;text-decoration:none;background:#20a568;color:white;padding:12px;border-radius:10px;font-weight:bold}
-.description{font-size:14px;color:#687477;min-height:34px}
-.empty{text-align:center;padding:40px 15px;color:#777;grid-column:1/-1}
-footer{margin-top:35px;background:#263b37;color:white;text-align:center;padding:27px 15px}
-footer p{line-height:1.7}
+main{max-width:1000px;margin:auto;padding:16px}
+.banner{background:#e4f6e9;padding:20px;border-radius:16px;margin:12px 0 22px}
+h2{color:#248361}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+.card{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 12px #0001}
+.photos{display:flex;overflow-x:auto}
+.photos img{width:100%;height:175px;object-fit:cover;flex-shrink:0}
+.info{padding:12px}
+.info h3{margin:4px 0}
+.price{font-size:20px;font-weight:bold;color:#16845c;margin:10px 0}
+.description{font-size:14px;color:#666;min-height:30px}
+.buy{display:block;text-align:center;background:#20a568;color:white;text-decoration:none;padding:12px;border-radius:9px;font-weight:bold}
+.admin{background:white;padding:17px;border-radius:15px;margin:25px 0;box-shadow:0 2px 12px #0001}
+.admin input,.admin textarea,.admin select{width:100%;padding:12px;margin:6px 0 13px;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.admin label{font-weight:bold}
+.item{border-bottom:1px solid #ddd;padding:12px 0}
+.del{background:#d9534f;margin-top:8px}
+footer{background:#293d37;color:white;text-align:center;padding:25px;margin-top:30px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🐾 🦜</div>
+<div style="font-size:43px">🐾 🦜</div>
 <h1>PET HOUSE MANAUS</h1>
 <p>Tudo para o seu melhor amigo!</p>
 </header>
 
-<nav id="categorias">
-<button class="active" onclick="filtrar('Todos',this)">Todos</button>
-<button onclick="filtrar('Aves',this)">🦜 Aves</button>
-<button onclick="filtrar('Cachorros',this)">🐶 Cachorros</button>
-<button onclick="filtrar('Gatos',this)">🐱 Gatos</button>
-<button onclick="filtrar('Roedores',this)">🐹 Roedores</button>
+<nav>
+<button class="active" onclick="filter('Todos',this)">Todos</button>
+<button onclick="filter('Aves',this)">🦜 Aves</button>
+<button onclick="filter('Cachorros',this)">🐶 Cachorros</button>
+<button onclick="filter('Gatos',this)">🐱 Gatos</button>
+<button onclick="filter('Roedores',this)">🐹 Roedores</button>
 </nav>
 
 <main>
-<section class="banner">
-<h2>❤️ Bem-vindo à Pet House Manaus!</h2>
-<p>Confira nossos produtos, veja fotos, preços e faça seu pedido diretamente pelo WhatsApp.</p>
+<div class="banner">
+<h2>❤️ Bem-vindo à Pet House!</h2>
+<p>Confira nosso catálogo, conheça nossos produtos e faça seu pedido pelo WhatsApp.</p>
+</div>
+
+<h2 id="heading">Nosso catálogo</h2>
+<div class="grid" id="products"></div>
+
+<section class="admin">
+<h2>⚙️ Área do vendedor</h2>
+<p>Cadastre e organize seus produtos pelo celular.</p>
+
+<div id="access">
+<label>PIN de acesso</label>
+<input type="password" id="pin" placeholder="Digite seu PIN">
+<button onclick="login()">Entrar</button>
+<p style="font-size:12px;color:#777">PIN inicial: 1234. Altere no código antes de publicar se desejar. Este PIN é apenas uma barreira simples, não uma proteção de segurança.</p>
+</div>
+
+<div id="panel" class="hidden">
+<h3>Adicionar produto</h3>
+
+<label>Nome do produto</label>
+<input id="name" placeholder="Ex.: Casinha para cachorro">
+
+<label>Categoria</label>
+<select id="category">
+<option>Aves</option>
+<option>Cachorros</option>
+<option>Gatos</option>
+<option>Roedores</option>
+</select>
+
+<label>Preço (R$)</label>
+<input id="price" placeholder="Ex.: 150,00">
+
+<label>Descrição</label>
+<textarea id="description" placeholder="Medidas, material e detalhes..."></textarea>
+
+<label>Fotos do produto (pode selecionar várias)</label>
+<input id="photos" type="file" accept="image/*" multiple>
+
+<button onclick="addProduct()">Salvar produto</button>
+<button onclick="logout()" style="background:#777">Sair da área</button>
+
+<h3>Produtos cadastrados neste aparelho</h3>
+<div id="manage"></div>
+</div>
 </section>
-
-<h2 id="titulo">Nosso catálogo</h2>
-<div class="grid" id="produtos"></div>
-
 </main>
 
 <footer>
-<h2>🐾 Pet House Manaus</h2>
-<p>Seu pet merece o melhor!</p>
-<p>💳 Pagamento: Pix, dinheiro e cartão de crédito.</p>
-<p>📍 Manaus - AM</p>
-<p>Faça seu pedido pelo WhatsApp!</p>
-<a class="buy" style="max-width:300px;margin:auto" href="https://wa.me/5592993566298">Conversar com vendedor</a>
+<h2 style="color:white">🐾 Pet House Manaus</h2>
+<p>Pagamento: Pix, dinheiro e cartão.</p>
+<p>Manaus - AM</p>
+<a class="buy" href="https://wa.me/5592993566298">Falar com vendedor no WhatsApp</a>
 </footer>
 
 <script>
-// CADASTRE SEUS PRODUTOS AQUI
-// Coloque o endereço das fotos dentro de "fotos".
-// Você pode adicionar várias fotos no mesmo produto.
+const WHATSAPP="5592993566298";
+const PIN="1234";
+let products=JSON.parse(localStorage.getItem("petHouseProducts")||"[]");
+let selected="Todos";
 
-const produtos = [
-/*
-{
- nome: "Casinha para cachorro",
- categoria: "Cachorros",
- preco: "150,00",
- descricao: "Descreva aqui os detalhes do produto.",
- fotos: [
-   "LINK_DA_FOTO_1",
-   "LINK_DA_FOTO_2"
- ]
+function save(){
+ localStorage.setItem("petHouseProducts",JSON.stringify(products));
+ render();
+ manage();
 }
-*/
-];
 
-function mostrar(lista){
- const area=document.getElementById("produtos");
+function login(){
+ if(document.getElementById("pin").value===PIN){
+  document.getElementById("access").classList.add("hidden");
+  document.getElementById("panel").classList.remove("hidden");
+  manage();
+ }else alert("PIN incorreto");
+}
+
+function logout(){
+ document.getElementById("panel").classList.add("hidden");
+ document.getElementById("access").classList.remove("hidden");
+ document.getElementById("pin").value="";
+}
+
+function filter(cat,btn){
+ selected=cat;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ document.getElementById("heading").textContent=cat==="Todos"?"Nosso catálogo":cat;
+ render();
+}
+
+function render(){
+ const area=document.getElementById("products");
  area.innerHTML="";
- if(lista.length===0){
-  area.innerHTML='<div class="empty"><div style="font-size:55px">🐾</div><h3>Novidades em breve!</h3><p>Estamos preparando nosso catálogo para você.</p></div>';
+ let list=selected==="Todos"?products:products.filter(p=>p.category===selected);
+ if(!list.length){
+  area.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:35px">🐾 Produtos em breve!<br>Entre em contato pelo WhatsApp.</p>';
   return;
  }
- lista.forEach(p=>{
-  const imagens=p.fotos&&p.fotos.length
-   ?'<div class="photos">'+p.fotos.map(f=>`<img src="${f}" alt="${p.nome}">`).join('')+'</div>'
-   :'<div class="no-photo">🐾</div>';
-  const msg=encodeURIComponent("Olá! Tenho interesse no produto: "+p.nome);
-  area.innerHTML+=`
-   <article class="card">
-    ${imagens}
-    <div class="info">
-     <h3>${p.nome}</h3>
-     <div class="description">${p.descricao||""}</div>
-     <div class="price">R$ ${p.preco}</div>
-     <a class="buy" target="_blank" href="https://wa.me/5592993566298?text=${msg}">Pedir pelo WhatsApp</a>
-    </div>
-   </article>`;
+ list.forEach(p=>{
+  let imgs=p.photos.length
+   ?'<div class="photos">'+p.photos.map(src=>`<img src="${src}" alt="Foto do produto">`).join("")+'</div>'
+   :'<div style="height:150px;background:#fff0df;display:grid;place-items:center;font-size:55px">🐾</div>';
+  let msg=encodeURIComponent("Olá! Tenho interesse em "+p.name);
+  area.innerHTML+=`<article class="card">${imgs}
+   <div class="info">
+   <h3>${escapeHTML(p.name)}</h3>
+   <div class="description">${escapeHTML(p.description)}</div>
+   <div class="price">R$ ${escapeHTML(p.price)}</div>
+   <a class="buy" target="_blank" href="https://wa.me/${WHATSAPP}?text=${msg}">Pedir pelo WhatsApp</a>
+   </div></article>`;
  });
 }
 
-function filtrar(categoria,botao){
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- botao.classList.add("active");
- document.getElementById("titulo").textContent=categoria==="Todos"?"Nosso catálogo":categoria;
- mostrar(categoria==="Todos"?produtos:produtos.filter(p=>p.categoria===categoria));
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-mostrar(produtos);
+
+function compress(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement("canvas");
+    const scale=Math.min(1,1000/Math.max(img.width,img.height));
+    canvas.width=img.width*scale;
+    canvas.height=img.height*scale;
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.72));
+   };
+   img.onerror=reject;
+   img.src=reader.result;
+  };
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
+}
+
+async function addProduct(){
+ const name=document.getElementById("name").value.trim();
+ const price=document.getElementById("price").value.trim();
+ if(!name||!price){alert("Preencha o nome e o preço.");return;}
+ const files=Array.from(document.getElementById("photos").files);
+ if(files.length>5){alert("Escolha no máximo 5 fotos por produto.");return;}
+ try{
+  const photos=[];
+  for(const file of files) photos.push(await compress(file));
+  products.push({
+   id:Date.now(),
+   name,
+   category:document.getElementById("category").value,
+   price,
+   description:document.getElementById("description").value,
+   photos
+  });
+  save();
+  document.getElementById("name").value="";
+  document.getElementById("price").value="";
+  document.getElementById("description").value="";
+  document.getElementById("photos").value="";
+  alert("Produto cadastrado neste aparelho!");
+ }catch(e){
+  alert("Não foi possível salvar. Tente menos fotos ou imagens menores.");
+ }
+}
+
+function manage(){
+ const area=document.getElementById("manage");
+ area.innerHTML="";
+ products.forEach(p=>{
+  const div=document.createElement("div");
+  div.className="item";
+  const title=document.createElement("strong");
+  title.textContent=p.name+" - R$ "+p.price;
+  const del=document.createElement("button");
+  del.className="del";
+  del.textContent="Excluir produto";
+  del.onclick=()=>{
+   if(confirm("Deseja excluir este produto?")){
+    products=products.filter(x=>x.id!==p.id);
+    save();
+   }
+  };
+  div.append(title,document.createElement("br"),del);
+  area.appendChild(div);
+ });
+}
+render();
 </script>
 </body>
 </html>
